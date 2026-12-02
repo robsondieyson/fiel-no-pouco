@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Devocional">
+<meta name="theme-color" content="#0A0C13">
+<title>Fiel no Pouco</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Fiel no Pouco: devocional de 365 dias para líderes e empreendedores. Desenvolvido por Robson Dieyson.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno, pastoral, de manhã cedo — um livro de cabeceira, não um painel.
+   IDEA: o próprio livro "Fiel no Pouco" aberto no dia de hoje, com a página de anotações.
+   PICTURE: capa verde do dia com os anéis dourados da capa do livro, título grande do devocional.
+   COLOUR and TYPE: preto #0A0C13 (capa), verde-oliva #515C2B e dourado #C9A24A (padrão Dr. Robson Dieyson), fundo branco; Lora + Inter.
+   LAYOUT: uma coluna de leitura, barra inferior fixa (ontem · hoje · amanhã), sumário em folha deslizante. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0D0E12);--ink:light-dark(#1F2316,#ECE8DC);--soft:light-dark(#686C5C,#A7A99C);
+--green:#0A0C13;--olive:light-dark(#515C2B,#7D8A47);--gold:#C9A24A;--gold2:light-dark(#8B6A1E,#D9B866);--card:light-dark(#FFFFFF,#16181D);
+--line:light-dark(#E7E3D2,#2A2D33);--box:light-dark(#F5F5EC,#1B1D22);--cream:light-dark(#FDF7E7,#1E1C16);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.62 Lora,Georgia,serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sans{font-family:Inter,system-ui,sans-serif}
+.top{background:var(--green);color:#F7F3EA;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font:600 13px/1 Inter,sans-serif;letter-spacing:.04em;color:#E8D8AE;display:flex;align-items:center;gap:8px}
+.brand{background:none;border:0;min-height:44px;padding:0}.brand img{height:36px;width:auto}
+.tb{display:flex;gap:4px}
+.ib{background:none;border:0;color:#F7F3EA;min-width:44px;height:44px;border-radius:10px;font:500 14px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.ib:active{background:rgba(255,255,255,.08)}
+.ib svg{width:20px;height:20px}
+.hero{background:radial-gradient(ellipse at 80% 0%,#1A1C24 0%,#0A0C13 65%);color:#F7F3EA;position:relative;overflow:hidden;padding:22px max(20px,env(safe-area-inset-left)) 30px}
+.hero .rings{position:absolute;right:-90px;top:-70px;width:300px;height:300px;opacity:.5;pointer-events:none}
+.hero>*{position:relative}
+.date{font:600 12px/1.3 Inter,sans-serif;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.hero h1{font:500 clamp(28px,7.4vw,40px)/1.12 Lora,serif;margin:10px 0 14px;text-wrap:balance;max-width:20ch}
+.wk{font:500 14px/1.4 Inter,sans-serif;color:#D9CFB8}
+.wk b{color:#F7F3EA;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{font:600 13px/1 Inter,sans-serif;padding:9px 12px;border-radius:99px;background:var(--gold);color:#0A0C13}
+.pill.o{background:transparent;color:#E8D8AE;border:1px solid rgba(201,162,74,.6);font-weight:500}
+.note{font:13px/1.45 Inter,sans-serif;color:#CFC6B2;margin:14px 0 0;max-width:46ch}
+main{max-width:680px;margin:0 auto;padding:6px max(20px,env(safe-area-inset-left)) 20px}
+.lbl{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+.lbl::after{content:"";flex:1;height:1px;background:var(--line)}
+p{margin:0 0 14px}
+.ora{font-style:italic}
+.box{background:var(--cream);border:1px solid rgba(201,162,74,.55);border-radius:14px;padding:16px 18px;margin:22px 0 0}
+.box.out{background:transparent;border:1.5px solid var(--gold)}
+.box .lbl{margin:0 0 8px}.box .lbl::after{display:none}
+.box p{margin:0}
+details.open-wk{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.open-wk summary{list-style:none;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 15px/1.3 Inter,sans-serif;cursor:pointer;min-height:44px}
+details.open-wk summary::-webkit-details-marker{display:none}
+details.open-wk summary span{color:var(--gold2);font-size:13px;font-weight:500;white-space:nowrap}
+details.open-wk .in{padding:0 18px 16px}
+.startnote{display:block;width:100%;text-align:left;margin:22px 0 0;padding:12px 16px;border:0;border-left:3px solid var(--gold);background:var(--box);border-radius:0 12px 12px 0;font:15px/1.45 Inter,sans-serif;color:var(--ink);min-height:44px}
+.startnote b{color:var(--gold2)}
+.startnote+details.open-wk{margin-top:10px}
+.q{font:italic 19px/1.45 Lora,serif;color:var(--gold2);margin:4px 0 14px}
+.grp{font-size:.92em;color:var(--soft)}
+.notes{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px}
+.nh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.nh .lbl{margin:0;flex:1}
+.mic{border:1px solid var(--line);background:var(--bg);border-radius:99px;height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font:500 13px Inter,sans-serif}
+.mic[hidden]{display:none}.mic svg{width:16px;height:16px}
+.mic.on{background:#B23A2E;color:#fff;border-color:#B23A2E}
+textarea{width:100%;min-height:168px;resize:vertical;border:0;background:transparent;color:var(--ink);font:16px/32px Lora,serif;padding:2px 2px 0;
+background-image:linear-gradient(transparent 31px,var(--line) 31px);background-size:100% 32px;background-attachment:local;outline:none}
+textarea::placeholder{color:var(--soft);font-style:italic}
+.st{font:12.5px/1.3 Inter,sans-serif;color:var(--soft);min-height:16px;margin-top:6px}
+.done{margin:22px 0 0;width:100%;min-height:54px;border-radius:14px;border:0;background:var(--olive);color:#F7F3EA;font:600 16px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
+:root[data-theme=dark] .done,.done.is{background:var(--gold);color:#0A0C13}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .done{background:var(--gold);color:#0A0C13}}
+.done svg{width:20px;height:20px}
+.prog{font:13.5px/1.5 Inter,sans-serif;color:var(--soft);text-align:center;margin:14px 0 0}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px auto 0;max-width:280px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .6s}
+nav.bot{position:fixed;left:0;right:0;bottom:0;background:light-dark(rgba(255,255,255,.96),rgba(13,14,18,.96));backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;gap:8px;z-index:5}
+nav.bot button{min-height:48px;border-radius:12px;border:0;background:transparent;font:500 14px Inter,sans-serif;display:flex;align-items:center;gap:6px;padding:0 10px}
+nav.bot button svg{width:20px;height:20px}
+nav.bot .nx{justify-content:flex-end}
+nav.bot .hj{background:var(--olive);color:#F7F3EA;padding:0 22px;font-weight:600}
+nav.bot button:disabled{opacity:.3}
+.sheet{position:fixed;inset:0;z-index:10;display:none}
+.sheet.show{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sh,.tabs{flex:none}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:min(86vh,calc(100vh - 120px));max-height:min(86dvh,calc(100dvh - 120px));background:var(--bg);border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.sh h2{font:500 24px/1.1 Lora,serif;margin:0}
+.tabs{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
+.tabs button{border:1px solid var(--line);background:transparent;border-radius:99px;min-height:40px;padding:0 14px;font:500 14px Inter,sans-serif}
+.tabs button[aria-selected=true]{background:var(--olive);color:#fff;border-color:var(--olive)}
+.sb{overflow:auto;padding:0 16px 20px;-webkit-overflow-scrolling:touch}
+.mv{font:600 11.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:18px 0 6px}
+.wr{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.wr .n{font:500 20px/1 Lora,serif;color:var(--gold2);padding-top:2px}
+.wr .t{font:500 15px/1.3 Inter,sans-serif}
+.wr .dots{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin-top:8px}
+.dot{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:500 12px Inter,sans-serif;display:flex;align-items:center;justify-content:center;position:relative;padding:0}
+.dot.f{background:var(--gold);border-color:var(--gold);color:#0A0C13}
+.dot.nt::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:var(--olive)}
+:root[data-theme=dark] .dot.nt::after{background:#F7F3EA}
+.dot.wi0{grid-column:span 2;padding:0 4px;font-size:11px;line-height:1.15;white-space:normal;text-align:center;background:var(--box);border-color:var(--gold);color:var(--gold2);font-weight:600}
+.dot.cur{outline:2px solid var(--olive);outline-offset:1px}
+.nl{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 0;display:block}
+.nl .d{font:600 12px Inter,sans-serif;color:var(--gold2);letter-spacing:.04em}
+.nl .x{display:block;font:15px/1.45 Lora,serif;margin-top:4px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.empty{font:14px/1.5 Inter,sans-serif;color:var(--soft);padding:20px 0}
+.fsz{display:flex;gap:8px;align-items:center;padding:8px 0 4px;font:14px Inter,sans-serif}
+.fsz button{min-width:48px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.help{font:14px/1.55 Inter,sans-serif;color:var(--ink)}
+.help ol{padding-left:20px;margin:6px 0 14px}
+.sig{display:flex;flex-direction:column;align-items:center;gap:8px;margin:40px 0 6px;font:12.5px/1.4 Inter,sans-serif;color:var(--soft);text-align:center}
+.sig img{width:min(240px,70%);height:auto}
+.intro .logo{display:block;width:min(340px,92%);height:auto;margin:6px auto 4px}
+.intro .by{text-align:center;font:500 13px Inter,sans-serif;color:var(--soft);margin:0 0 18px}
+.intro .isig{text-align:right;font:italic 600 20px Lora,serif;color:var(--ink);margin:22px 0 6px}
+.intro .ititle{text-align:center;font:500 15px Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);margin:10px 0 18px;padding-left:.32em}
+.intro h3{font:500 27px/1.15 Lora,serif;margin:6px 0 12px;text-wrap:balance}
+.intro p,.intro li{font:16px/1.6 Lora,serif}
+.intro ul{padding-left:20px;margin:0 0 14px}.intro li{margin-bottom:6px}
+.intro blockquote{margin:6px 0 18px;padding:14px 16px;background:var(--green);color:#F7F3EA;border-radius:14px;font:italic 18px/1.45 Lora,serif}
+.intro blockquote span{display:block;font:600 11.5px Inter,sans-serif;letter-spacing:.14em;color:var(--gold);margin-top:8px;font-style:normal}
+.intro .go{margin:10px 0 0}
+.wr .t{background:none;border:0;padding:0;text-align:left;display:block;width:100%}
+.wr details{grid-column:2}
+.wr summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wr summary::-webkit-details-marker{display:none}
+.wr summary .ch{font:500 12.5px Inter,sans-serif;color:var(--gold2);white-space:nowrap}
+.wr details[open] .ch{opacity:.6}
+.wi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:4px 0 6px}
+.wi .q{font-size:17px;margin:0 0 10px}.wi p{font-size:15.5px;line-height:1.55}
+.wi .gw{font:600 14px Inter,sans-serif;background:var(--olive);color:#F7F3EA;border:0;border-radius:10px;min-height:44px;padding:0 16px}
+.ig{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+.ig a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font:500 13.5px Inter,sans-serif;background:var(--card)}
+.ig svg{width:17px;height:17px;color:var(--gold2)}
+.sig .sm{font-size:12px;margin-top:4px}.sig b{color:var(--ink)}
+.priv{font:12.5px/1.45 Inter,sans-serif;color:var(--soft);margin:8px 0 0}
+.bibl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bbtn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:10px;background:rgba(201,162,74,.16);color:#F0E2BC;text-decoration:none;font:500 13.5px Inter,sans-serif;border:1px solid rgba(201,162,74,.45)}
+.bbtn.o{background:transparent}
+.bbtn svg{width:16px;height:16px;flex:none}
+body.oncapa{padding-bottom:0}body.oncapa nav.bot,body.oncapa .top{display:none}
+.capa{min-height:100vh;min-height:100dvh;background:#0A0C13;color:#F5EFE0;text-align:center;padding:env(safe-area-inset-top) 0 calc(14px + env(safe-area-inset-bottom))}
+.ct{max-width:520px;margin:0 auto}
+.cimg{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 214px);max-height:calc(100dvh - 214px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 auto;-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent)}
+.cbot{display:flex;flex-direction:column;align-items:stretch;padding:0 20px;margin-top:14px}
+.cdesv{margin:2px 0 0;font:500 10px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#FFFFFF}
+.cdesv span{display:block;margin-top:5px;font:500 clamp(17px,5vw,21px) Lora,serif;letter-spacing:.24em;padding-left:.24em;background:linear-gradient(180deg,#F4F5F7 0%,#B9BEC6 45%,#E6E8EC 60%,#9DA3AC 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cbtn{width:100%;margin:0 auto;min-height:50px;border-radius:13px;border:0;background:linear-gradient(180deg,#EED59A,#C9A24A);color:#0A0C13;font:600 16px Inter,sans-serif;box-shadow:0 8px 24px rgba(201,162,74,.25)}
+.cbtn.o{background:transparent;color:#F5EFE0;border:1px solid rgba(201,162,74,.6);font-size:14.5px;font-weight:500;min-height:44px;box-shadow:none}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.clogo{width:min(190px,52%);height:auto;margin:26px auto 8px;display:block}
+.cby{font:13px Inter,sans-serif;color:#BFB9A8;margin:0 0 10px}.cby b{color:#F5EFE0}
+.capa .ig a{background:transparent;border-color:rgba(201,162,74,.5);color:#F7F3EA}.capa .ig svg{color:var(--gold)}
+.load{padding:80px 20px;text-align:center;font:15px Inter,sans-serif;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="bIntro" aria-label="Capa do devocional"><img src="marca.png" alt="">FIEL NO POUCO</button>
+  <div class="tb">
+    <button class="ib" id="bSum" aria-label="Sumário e anotações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sumário</button>
+    <button class="ib" id="bCfg" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19 9 5l5 14M6 14h6M16 19l2.5-7 2.5 7M17 17h3"/></svg></button>
+  </div>
+</header>
+<div id="app"><div class="load sans">Abrindo o devocional de hoje…</div></div>
+<nav class="bot" aria-label="Navegar entre os dias">
+  <button id="bPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg><span>Ontem</span></button>
+  <button id="bHoje" class="hj">Hoje</button>
+  <button id="bNext" class="nx"><span>Amanhã</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="bd" data-close></div>
+  <div class="pn">
+    <div class="sh"><h2 id="shT">Sumário</h2><button class="ib" style="color:var(--ink)" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="int" aria-selected="false">Introdução</button><button role="tab" data-tab="sum" aria-selected="true">Semanas</button><button role="tab" data-tab="nts" aria-selected="false">Anotações</button><button role="tab" data-tab="cfg" aria-selected="false">Ajustes</button></div>
+    <div class="sb" id="sbody"></div>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/&quot;([^&]*?)&quot;/g,'“$1”');
+const rings='<svg class="rings" viewBox="0 0 300 300" aria-hidden="true">'+[4,22,48,80,118,150].map((r,i)=>i?`<circle cx="150" cy="150" r="${r}" fill="none" stroke="#C9A24A" stroke-width="${i<3?1.4:1}" opacity="${(1-i*.15).toFixed(2)}"/>`:`<circle cx="150" cy="150" r="${r}" fill="#C9A24A"/>`).join('')+'</svg>';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const IGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+const IG=`<div class="ig">${['drrobsondieyson','robsondieyson'].map(u=>`<a href="https://www.instagram.com/${u}/" target="_blank" rel="noopener">${IGI}@${u}</a>`).join('')}</div>`;
+const SIGN=`<div class="sig"><img src="logo.png" alt="Dr. Robson Dieyson · Saúde, Propósito, Vida Plena"><span>Devocional desenvolvido por <b><i>Robson Dieyson</i></b></span><span class="sm">Siga no Instagram</span>${IG}</div>`;
+const SHARE_URL=/^https?:$/.test(location.protocol)&&!/claude\.ai$/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/JksAm3JX23CqQXxuLTbbLL';
+const BK={'Gênesis':'GEN','Êxodo':'EXO','Levítico':'LEV','Números':'NUM','Deuteronômio':'DEU','Josué':'JOS','Juízes':'JDG','Rute':'RUT','1 Samuel':'1SA','2 Samuel':'2SA','1 Reis':'1KI','2 Reis':'2KI','1 Crônicas':'1CH','2 Crônicas':'2CH','Esdras':'EZR','Neemias':'NEH','Ester':'EST','Jó':'JOB','Salmo':'PSA','Salmos':'PSA','Provérbios':'PRO','Eclesiastes':'ECC','Cantares':'SNG','Isaías':'ISA','Jeremias':'JER','Lamentações':'LAM','Ezequiel':'EZK','Daniel':'DAN','Oseias':'HOS','Joel':'JOL','Amós':'AMO','Obadias':'OBA','Jonas':'JON','Miqueias':'MIC','Naum':'NAM','Habacuque':'HAB','Sofonias':'ZEP','Ageu':'HAG','Zacarias':'ZEC','Malaquias':'MAL','Mateus':'MAT','Marcos':'MRK','Lucas':'LUK','João':'JHN','Atos':'ACT','Romanos':'ROM','1 Coríntios':'1CO','2 Coríntios':'2CO','Gálatas':'GAL','Efésios':'EPH','Filipenses':'PHP','Colossenses':'COL','1 Tessalonicenses':'1TH','2 Tessalonicenses':'2TH','1 Timóteo':'1TI','2 Timóteo':'2TI','Tito':'TIT','Filemom':'PHM','Hebreus':'HEB','Tiago':'JAS','1 Pedro':'1PE','2 Pedro':'2PE','1 João':'1JN','2 João':'2JN','3 João':'3JN','Judas':'JUD','Apocalipse':'REV'};
+function bib(ref){const m=String(ref).match(/^\s*((?:\d )?[A-Za-zÀ-ú]+)\s+(\d+)/);if(!m||!BK[m[1]])return '';const one=['PHM','JUD','2JN','3JN','OBA'].includes(BK[m[1]]);const ch=one?1:m[2];return `https://www.bible.com/pt/bible/129/${BK[m[1]]}.${ch}.NVI`}
+const EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const BOOKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg>';
+const INTRO=`<div class="intro">
+<p class="ititle">Introdução</p>
+<h3>Fiel no pouco: a fé que vai com você para o trabalho</h3>
+<p class="by" style="margin-top:-4px">365 dias empreendendo com Deus · Sabedoria bíblica para líderes e empreendedores</p>
+<blockquote>“Quem é fiel no pouco também é fiel no muito.”<span>LUCAS 16.10</span></blockquote>
+<p>Este devocional foi escrito para líderes, empreendedores, empresários, gestores e profissionais liberais cristãos. Gente que abre a empresa de manhã, paga salários, negocia contratos, toma decisões difíceis e responde por pessoas. Gente que quer viver a fé de segunda a sexta-feira, e não só no domingo.</p>
+<p>O nome vem das palavras de Jesus. A fidelidade não se prova primeiro nas grandes decisões, mas nas pequenas: o contrato cumprido, o salário pago em dia, a palavra mantida, a nota emitida corretamente, a decisão íntegra tomada quando ninguém está olhando. Quem é fiel no pouco aprende a ser fiel no muito.</p>
+<div class="mv">A abordagem</div>
+<ul>
+<li><b>A Bíblia em primeiro lugar.</b> O texto bíblico não serve de enfeite para técnicas de gestão. Cada dia começa pelo que a passagem significava no seu contexto original e só depois faz a ponte com o mundo dos negócios.</li>
+<li><b>Sem promessas fáceis.</b> Este não é um devocional de prosperidade. Fidelidade a Deus não é uma estratégia para enriquecer, e Deus não é um sócio para garantir lucro. Ele é o Senhor a quem pertencem a nossa vida, o nosso trabalho e tudo o que construímos.</li>
+<li><b>Prático e honesto.</b> Cada leitura termina com uma pergunta para o coração, um desafio possível em 24 horas e uma oração. Há também espaço para escrever, porque o que Deus fala merece ser registrado.</li>
+</ul>
+<div class="mv">O objetivo</div>
+<p>Ao longo de 2027, este devocional quer ajudar você a:</p>
+<ul>
+<li>começar o dia na presença de Deus, antes do e-mail, das mensagens e do mercado;</li>
+<li>formar caráter: integridade, sabedoria, domínio próprio e perseverança;</li>
+<li>liderar pessoas com justiça, verdade e cuidado;</li>
+<li>trabalhar com excelência e coragem, construindo algo que honre a Deus e permaneça.</li>
+</ul>
+<div class="mv">Como está organizado</div>
+<p>O ano cresce como a árvore do Salmo 1, em quatro movimentos de 13 semanas: <b>Raízes</b> (a vida com Deus e o caráter), <b>Tronco</b> (a firmeza que sustenta a obra), <b>Ramos</b> (a vida que alcança as pessoas) e <b>Frutos</b> (o que permanece).</p>
+<p>Cada semana tem um tema e começa no domingo, o dia do Senhor. É o dia mais tranquilo para ler a introdução da semana, com a pergunta central e as perguntas para refletir, e depois fazer o devocional do dia. Os dias seguem um ritmo: domingo, o olhar para Cristo; segunda, o fundamento bíblico do tema; terça, um personagem; quarta, sabedoria prática; quinta, os relacionamentos; sexta, uma tensão ou dilema; sábado, a consagração.</p><p>Como 2027 começa numa sexta-feira, os dias 1º e 2 de janeiro abrem o ano: a sexta sobre ser fiel no pouco e o sábado sobre os exemplos bíblicos de quem Deus preparou no pouco. O ano termina em 31 de dezembro com o Ebenézer: “até aqui nos ajudou o Senhor”.</p>
+<div class="mv">Como usar</div>
+<ul>
+<li>Reserve de 5 a 10 minutos logo cedo, antes de abrir o celular para o trabalho.</li>
+<li>Leia o texto principal na sua Bíblia e depois a reflexão do dia.</li>
+<li>Responda ao exame pessoal nas anotações e toque em “Concluí o devocional de hoje”.</li>
+<li>Se faltar um dia, não desanime: siga em frente a partir de hoje.</li>
+</ul>
+<p>Que estas páginas ajudem você a ser fiel no pouco, onde Deus já o colocou.</p>
+<p class="isig">Robson Dieyson</p>
+<button class="done go" data-start>Ir para o devocional de hoje</button>
+</div>`;
+let D=null,W={},IDX={},cur=0,state=ls.get('fnp-state')||{},db=null,col=null,dict=null,listening=false;
+const today=()=>{const n=new Date();let k=`2027-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;if(k==='2027-02-29')k='2027-02-28';return {k,real:n.getFullYear()===2027,n}};
+const fs=ls.get('fnp-fs');if(fs)document.documentElement.style.setProperty('--fs',fs+'px');
+
+const wl=w=>w.n?`Semana ${w.n}`:'Abertura do ano';
+let introW=null,skipOpen=false,capa=false;
+function openWeek(n){introW=n;capa=false;render();window.scrollTo(0,0)}
+function go(i,push=true){introW=null;capa=false;ls.set('fnp-seen',1);cur=Math.max(0,Math.min(D.days.length-1,i));render();window.scrollTo(0,0)}
+function fromHash(){const sm=location.hash.match(/^#s(\d+)$/);if(sm&&W[+sm[1]]){introW=+sm[1];const f=D.days.findIndex(d=>d.w===introW);return f}const m=location.hash.match(/^#d(\d{4})(\d{2})(\d{2})$/);if(m){const i=IDX[`${m[1]}-${m[2]}-${m[3]}`];if(i!=null)return i}return IDX[today().k]}
+
+function renderWeek(){
+  const w=W[introW],f=D.days.findIndex(d=>d.w===w.n),fd=D.days[f];
+  $('#app').innerHTML=`<section class="hero">${rings}<div class="date">${esc(wl(w))} · Introdução</div><h1>${esc(w.tema)}</h1>
+  <div class="wk">${esc(w.mov)} · ${esc(w.movSub)}<br>${esc(w.periodo)}</div></section>
+  <main><p class="lbl">Pergunta da semana</p><p class="q">${fmt(w.pergunta.charAt(0).toUpperCase()+w.pergunta.slice(1))}</p>
+  ${w.intro.map(p=>`<p>${fmt(p)}</p>`).join('')}${w.grupos?`<div class="box"><p class="lbl">Para refletir</p><p>${fmt(w.grupos)}</p></div>`:''}
+  <button class="done" id="startW">Começar: ${esc(fd.data.replace(' de 2027',''))}</button>
+  ${SIGN}</main>`;
+  $('#startW').onclick=()=>{skipOpen=true;go(f)};
+  $('#bPrev').disabled=f===0;$('#bNext').disabled=false;$('#bPrev span').textContent='Anterior';$('#bNext span').textContent='Próximo';
+  document.title=`Fiel no Pouco · ${wl(w)}`;
+}
+function renderCapa(){
+  const t=today();
+  $('#app').innerHTML=`<section class="capa"><div class="ct">
+   <img class="cimg" src="capa.jpg" alt="Devocional Fiel no Pouco: 365 dias empreendendo com Deus. Quem é fiel no pouco também é fiel no muito, Lucas 16.10. Robson Dieyson">
+   <p class="cdesv">Desenvolvido por <span>Robson Dieyson</span></p>
+   <div class="cbot"><button class="cbtn" id="cHoje">Começar o devocional de hoje</button>
+   <div class="crow"><button class="cbtn o" id="cIntro">Ler a introdução</button><button class="cbtn o" id="cSum">Ver o sumário</button></div></div></div></section>`;
+  $('#cHoje').onclick=()=>go(IDX[t.k]);$('#cIntro').onclick=()=>openSheet('int');$('#cSum').onclick=()=>openSheet('sum');
+  document.body.classList.add('oncapa');document.title='Fiel no Pouco · Devocional';
+}
+function render(){
+  document.body.classList.remove('oncapa');
+  if(capa)return renderCapa();
+  if(introW!=null)return renderWeek();
+  const d=D.days[cur],w=W[d.w],s=state[d.k]||{},t=today();
+  const [wd,rest]=d.data.split(', ');
+  const isFirst=cur===0||D.days[cur-1].w!==d.w;
+  const ahead=!t.real&&d.k===t.k?`<p class="note">O devocional é do ano de 2027. Até lá, o app abre a leitura com a data de hoje (${t.n.getDate()} de ${MES[t.n.getMonth()]}).</p>`:'';
+  const opener=isFirst&&w?`<button class="startnote" id="startnote"><b>${w.n?'Início da semana':'Início do ano'}.</b> Comece lendo a ${w.n?'introdução da semana':'abertura do ano'}.</button><details class="open-wk" id="opwk"${cur===IDX[t.k]&&!skipOpen?' open':''}><summary>${w.n?`Introdução da semana ${w.n}`:'Abertura do ano'} <span>Ler</span></summary><div class="in">
+    <p class="q">${fmt(w.pergunta.charAt(0).toUpperCase()+w.pergunta.slice(1))}</p>${w.intro.map(p=>`<p>${fmt(p)}</p>`).join('')}
+    ${w.grupos?`<p class="grp"><b>Para refletir.</b> ${fmt(w.grupos)}</p>`:''}</div></details>`:'';
+  skipOpen=false;
+  const nDone=Object.values(state).filter(x=>x&&x.feito).length;
+  $('#app').innerHTML=`<section class="hero">${rings}
+    <div class="date">${esc(wd)} · ${esc(rest.replace(' de 2027',''))}</div>
+    <h1>${fmt(d.titulo)}</h1>
+    <div class="wk">${w?`${w.n?`Semana ${w.n} · `:''}<b>${esc(w.tema)}</b><br>${esc(w.mov)} · ${esc(w.movSub)}`:''}</div>
+    <div class="pills"><span class="pill">${esc(d.ref)}</span>${d.leia?`<span class="pill o">Leia também: ${esc(d.leia)}</span>`:''}</div>
+    <div class="bibl">${bib(d.ref)?`<a class="bbtn" href="${bib(d.ref)}" target="_blank" rel="noopener">${BOOKI}Ler ${esc(d.ref.split(';')[0])} na Bíblia NVI ${EXT}</a>`:''}${d.leia&&bib(d.leia)?`<a class="bbtn o" href="${bib(d.leia)}" target="_blank" rel="noopener">Leia também ${EXT}</a>`:''}</div>${ahead}
+  </section>
+  <main>${opener}
+    <p class="lbl">Contexto</p><p>${fmt(d.contexto)}</p>
+    <p class="lbl">Reflexão</p>${d.reflexao.map(p=>`<p>${fmt(p)}</p>`).join('')}
+    <p class="lbl">Na prática</p><p>${fmt(d.pratica)}</p>
+    <div class="box"><p class="lbl">Exame pessoal</p><p>${fmt(d.exame)}</p></div>
+    <div class="box out"><p class="lbl">Desafio do dia</p><p>${fmt(d.desafio)}</p></div>
+    <p class="lbl">${esc(d.oracaoLbl.replace(/[.:]\s*$/,''))}</p><p class="ora">${fmt(d.oracao)}</p>
+    <div class="notes"><div class="nh"><p class="lbl">Anotações</p><button class="mic" id="mic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Falar</span></button></div>
+      <textarea id="nota" aria-label="Anotações do dia" placeholder="O que Deus falou com você hoje? Uma decisão, um nome para orar, uma gratidão…"></textarea>
+      <div class="st sans" id="st"></div><p class="priv">Suas anotações são pessoais: só você vê. Ao compartilhar o devocional, elas não são enviadas.</p></div>
+    <button class="done${s.feito?' is':''}" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>${s.feito?'Devocional concluído':'Concluí o devocional de hoje'}</button>
+    <p class="prog">${nDone} de 365 dias concluídos${streak()>1?` · ${streak()} dias seguidos`:''}</p><div class="bar"><i style="width:${(nDone/365*100).toFixed(1)}%"></i></div>
+    ${SIGN}
+  </main>`;
+  const ta=$('#nota');ta.value=s.nota||'';
+  ta.addEventListener('input',()=>{setNote(d.k,ta.value)});
+  $('#done').addEventListener('click',()=>{save(d.k,{feito:!(state[d.k]||{}).feito});render()});
+  wireMic(ta);
+  const sn=$('#startnote');if(sn)sn.onclick=()=>{const o=$('#opwk');o.open=true;o.scrollIntoView({behavior:'smooth',block:'start'})};
+  $('#bPrev').disabled=cur===0;$('#bNext').disabled=cur===D.days.length-1;
+  const ti=IDX[t.k];$('#bPrev span').textContent=cur===ti?'Ontem':'Anterior';$('#bNext span').textContent=cur===ti?'Amanhã':'Próximo';
+  document.title=`Fiel no Pouco · ${rest.replace(' de 2027','')}`;
+}
+function streak(){let i=IDX[today().k],n=0;if(!(state[D.days[i].k]||{}).feito)i--;while(i>=0&&(state[D.days[i].k]||{}).feito){n++;i--}return n}
+
+/* ---------- salvar: banco do artefato (sincroniza celular e computador) + cópia local */
+const timers={},writing={},pending={},dirty=new Set();
+function setNote(k,v){dirty.add(k);state[k]=Object.assign({},state[k],{nota:v});ls.set('fnp-state',state);$('#st').textContent='Escrevendo…';clearTimeout(timers[k]);timers[k]=setTimeout(()=>flush(k),900)}
+function save(k,patch){state[k]=Object.assign({},state[k],patch);ls.set('fnp-state',state);flush(k)}
+async function flush(k){
+  const el=$('#st');
+  if(!col){if(el)el.textContent='Salvo neste aparelho';return}
+  if(writing[k]){pending[k]=true;return}
+  writing[k]=true;
+  try{const s=state[k]||{};await col.doc(k).set({nota:s.nota||'',feito:!!s.feito,em:Date.now()});if(!pending[k])dirty.delete(k);if(el&&D.days[cur].k===k)el.textContent='Salvo ✓'}
+  catch(e){if(el)el.textContent=e&&e.code==='quota_exceeded'?'Espaço cheio: a anotação ficou só neste aparelho':'Salvo neste aparelho'}
+  writing[k]=false;if(pending[k]){pending[k]=false;flush(k)}
+}
+
+/* ---------- ditado */
+function wireMic(ta){
+  const b=$('#mic');if(!dict){b.hidden=true;return}b.hidden=false;
+  const setUI=on=>{listening=on;b.classList.toggle('on',on);b.querySelector('span').textContent=on?'Parar':'Falar'};
+  b.addEventListener('click',()=>{
+    if(listening){dict.stop().catch(()=>{});return}
+    dict.start().catch(e=>{setUI(false);if(e&&e.code==='not_granted')b.hidden=true});
+  });
+  dict.onState&&dict.onState(({state:st})=>setUI(st==='listening'));
+}
+function onFinal({text}){const ta=$('#nota');if(!ta||!text)return;ta.value=(ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value)+text.trim();setNote(D.days[cur].k,ta.value)}
+
+/* ---------- sumário, anotações, ajustes */
+function openSheet(tab){$('#sheet').classList.add('show');showTab(tab)}
+function closeSheet(){$('#sheet').classList.remove('show')}
+function showTab(tab){
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  const sb=$('#sbody'),ti=IDX[today().k];
+  if(tab==='sum'){let h='',mv='';
+    D.weeks.forEach(w=>{if(w.mov!==mv){mv=w.mov;h+=`<div class="mv">${esc(w.mov)} · ${esc(w.movSub)}</div>`}
+      const ds=D.days.map((d,i)=>[d,i]).filter(([d])=>d.w===w.n);
+      const fi=ds.length?ds[0][1]:0;
+      h+=`<div class="wr"><span class="n">${w.n||'✦'}</span><div><div class="t">${esc(w.tema)}</div><div class="sans" style="font-size:12.5px;color:var(--soft)">${esc(w.periodo)}</div></div><div class="dots"><button class="dot wi0" data-w="${w.n}">${w.n?'Introdução da semana':'Abertura do ano'}</button>${ds.map(([d,i])=>{const s=state[d.k]||{};return `<button class="dot${s.feito?' f':''}${s.nota?' nt':''}${i===cur?' cur':''}" data-i="${i}" aria-label="${esc(d.data)}${s.feito?', concluído':''}">${+d.k.slice(8)}</button>`}).join('')}</div></div>`});
+    sb.innerHTML=h+'<p class="empty">Toque em “Introdução da semana” para ler a abertura de cada semana. Dourado: dia concluído. Ponto no canto: dia com anotação.</p>';
+    const c=sb.querySelector('.dot.cur');sb.scrollTop=c?Math.max(0,c.offsetTop-sb.offsetTop-sb.clientHeight/2):0;
+  }else if(tab==='int'){sb.innerHTML=INTRO;sb.scrollTop=0;ls.set('fnp-intro',1)
+  }else if(tab==='nts'){
+    const items=D.days.map((d,i)=>[d,i]).filter(([d])=>(state[d.k]||{}).nota&&(state[d.k].nota.trim()));
+    sb.innerHTML=items.length?items.reverse().map(([d,i])=>`<button class="nl" data-i="${i}"><span class="d">${esc(d.data.replace(' de 2027',''))} · ${esc(d.titulo)}</span><span class="x">${esc(state[d.k].nota)}</span></button>`).join(''):'<p class="empty">Suas anotações aparecem aqui, do dia mais recente para o mais antigo.</p>';
+  }else{
+    const f=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||17;
+    sb.innerHTML=`<div class="mv">Tamanho da letra</div><div class="fsz"><button data-fs="-1" aria-label="Diminuir letra">A−</button><button data-fs="1" aria-label="Aumentar letra">A+</button><span style="color:var(--soft)">${f}px</span></div>
+    <div class="mv">Compartilhar com alguém</div><div class="help"><p>Quem receber o link começa pela capa, com o devocional zerado. <b>Suas anotações e os dias concluídos não são enviados</b>: cada pessoa tem os seus.</p><button class="done" id="cpy" style="margin-top:4px">Copiar link do devocional</button><p class="st" id="cpst"></p></div>
+    <div class="mv">Deixar na tela inicial do iPhone</div><div class="help"><ol><li>Abra este link no Safari.</li><li>Toque em Compartilhar (o quadrado com a seta para cima).</li><li>Escolha "Adicionar à Tela de Início" e confirme.</li></ol>
+    <div class="mv">No Android</div><ol><li>Abra no Chrome, toque nos três pontinhos e escolha "Adicionar à tela inicial".</li></ol>
+    <div class="mv">Suas anotações</div><p>${col?'Ficam guardadas na sua conta e aparecem no celular e no computador. São só suas: ninguém mais vê.':'Ficam guardadas só neste aparelho. São só suas: ninguém mais vê.'}</p></div>`;
+  }
+}
+$('#sheet').addEventListener('click',e=>{
+  if(e.target.closest('[data-start]')){closeSheet();return go(IDX[today().k])}
+  if(e.target.closest('[data-close]'))return closeSheet();
+  const t=e.target.closest('[data-tab]');if(t)return showTab(t.dataset.tab);
+  const wk=e.target.closest('[data-w]');if(wk){closeSheet();return openWeek(+wk.dataset.w)}
+  const g=e.target.closest('[data-i]');if(g){closeSheet();return go(+g.dataset.i)}
+  if(e.target.closest('#cpy')){const done=m=>{const x=$('#cpst');if(x)x.textContent=m};try{navigator.clipboard.writeText(SHARE_URL).then(()=>done('Link copiado. Suas anotações ficam só com você.'),()=>done('Copie este link: '+SHARE_URL))}catch(er){done('Copie este link: '+SHARE_URL)}return}
+  const f=e.target.closest('[data-fs]');if(f){let v=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||17)+ +f.dataset.fs;v=Math.max(15,Math.min(23,v));document.documentElement.style.setProperty('--fs',v+'px');ls.set('fnp-fs',v);showTab('cfg')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.target.tagName==='TEXTAREA'||!D)return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+$('#bSum').onclick=()=>openSheet('sum');$('#bIntro').onclick=()=>{capa=true;render();window.scrollTo(0,0)};$('#bCfg').onclick=()=>openSheet('cfg');
+$('#bPrev').onclick=()=>{if(introW!=null){const f=D.days.findIndex(d=>d.w===introW);return go(f-1)}go(cur-1)};$('#bNext').onclick=()=>{if(introW!=null)return go(cur);go(cur+1)};$('#bHoje').onclick=()=>go(IDX[today().k]);
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&!capa&&introW==null){const i=IDX[today().k];if(i!==cur)go(i,false)}});
+
+/* ---------- carregar */
+fetch('devocional.json').then(r=>r.json()).then(j=>{
+  D=j;j.weeks.forEach(w=>W[w.n]=w);j.days.forEach((d,i)=>IDX[d.k]=i);
+  const hadHash=/^#[ds]\d/.test(location.hash);cur=fromHash();if(hadHash){introW=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  if(!ls.get('fnp-seen')){capa=true;cur=IDX[today().k]}render();
+}).catch(()=>{$('#app').innerHTML='<div class="load">Não foi possível abrir o devocional agora. Verifique a conexão e abra de novo.</div>'});
+
+(async()=>{
+  try{
+    if(!window.claude||!claude.use)return;
+    const [dbx,u,dc]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('dictation').catch(()=>null)]);
+    if(dc){dict=dc;dict.onFinal&&dict.onFinal(onFinal);if(D)wireMic($('#nota'))}
+    if(!dbx||!u)return;
+    const id=await u.id();if(!id)return;
+    db=dbx;col=db.collection('data/users/'+id);
+    const tm=setTimeout(()=>{const el=$('#st');if(el&&!el.textContent)el.textContent='Salvo neste aparelho'},10000);
+    let first=true;
+    col.onSnapshot(snap=>{
+      clearTimeout(tm);
+      const local=Object.assign({},state);
+      snap.docs.forEach(doc=>{const v=doc.data()||{};if(!dirty.has(doc.id))state[doc.id]={nota:typeof v.nota==='string'?v.nota:'',feito:!!v.feito}});
+      if(first){first=false;Object.keys(local).forEach(k=>{const r=snap.docs.find(x=>x.id===k);if(!r&&(local[k].nota||local[k].feito))flush(k)})}
+      ls.set('fnp-state',state);
+      if(D){const ta=$('#nota');const k=D.days[cur].k;if(ta&&document.activeElement!==ta)render()}
+    },()=>{clearTimeout(tm)});
+  }catch(e){}
+})();
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>
