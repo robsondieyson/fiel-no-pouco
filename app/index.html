@@ -86,7 +86,6 @@ textarea::placeholder{color:var(--soft);font-style:italic}
 .clink{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:#E2BE6A;font:600 14.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:4px}
 .clink svg{width:18px;height:18px;flex:none}
 @media(max-width:360px){.sh h2{font-size:20px}.sh{padding-inline:12px}.inst{padding:6px 10px;font-size:12.5px}.inst svg{display:none}}
-.inapp .inst,.inapp .clink{display:none}
 .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
 .passo h3{font:500 21px/1.2 Lora,serif;margin:0 0 8px}.passo ol{margin:0;padding-left:22px}.passo li{margin-bottom:8px;font:15.5px/1.5 Inter,sans-serif}
 .passo li svg{width:19px;height:19px;vertical-align:-4px;color:var(--gold2)}.passo p{font:14px/1.5 Inter,sans-serif;color:var(--soft);margin:8px 0 0}
@@ -214,6 +213,7 @@ const FONTE='Citações marcadas com NVI: Nova Versão Internacional, © 1993, 2
 const SIGN=`<div class="sig"><img src="logo-rd.png" alt="Raiz &amp; Destino · Fé, Palavra, Missão"><span>Devocional desenvolvido por <b><i>Robson Dieyson</i></b></span><span class="sm">Siga no Instagram</span>${IG}</div>`;
 const SHARE_URL='https://fiel-no-pouco.vercel.app/';
 const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const VERSAO=0; /* preenchida na publicação da Vercel */
 const PHI=ico('<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/>');
 const SHI=ico('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/>');
 /* ---------- PDF da página do dia: uma página só, sem as anotações da pessoa */
@@ -299,10 +299,23 @@ async function shareApp(){
   if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(data.text+' '+data.url);m('Link copiado. Agora é só colar na conversa.')}catch(e){m('Copie este link: '+data.url)}
 }
+/* ---------- buscar versão nova ao abrir e ao voltar para o app (as anotações ficam no aparelho) */
+async function novidade(forcar){
+  if(!VERSAO)return;
+  try{
+    const {v}=await fetch('versao.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+    if(!forcar&&v<=VERSAO)return;
+    if(!forcar&&document.activeElement&&document.activeElement.tagName==='TEXTAREA')return;
+    let ja=null;try{ja=sessionStorage.getItem('fnp-upd')}catch(e){}
+    if(!forcar&&ja===String(v))return;
+    try{sessionStorage.setItem('fnp-upd',String(v))}catch(e){return}
+    await fetch('./',{cache:'reload'});location.reload();
+  }catch(e){const b=$('#upd');if(forcar&&b)b.textContent='Sem conexão agora. Tente de novo mais tarde.'}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)novidade()});addEventListener('pageshow',e=>{if(e.persisted)novidade()});setTimeout(()=>novidade(),1500);
 /* ---------- colocar na tela de início */
 let instEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
-const isApp=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const UP=ico('<path d="M12 15V3M8 6.500 12 2.500l4 4M7 10H5v11h14V10h-2"/>'),MAIS=ico('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/>'),PTS=ico('<circle cx="12" cy="5" r="1.300" fill="currentColor"/><circle cx="12" cy="12" r="1.300" fill="currentColor"/><circle cx="12" cy="19" r="1.300" fill="currentColor"/>');
 function installHtml(){
   const L=`<a href="${SHARE_URL}" target="_blank" rel="noopener">${SHARE_URL.replace(/^https:..|\/$/g,'')}</a>`;
@@ -479,7 +492,7 @@ function showTab(tab){
     sb.innerHTML=`<div class="mv">Tamanho da letra</div><div class="fsz"><button data-fs="-1" aria-label="Diminuir letra">A−</button><button data-fs="1" aria-label="Aumentar letra">A+</button><span style="color:var(--soft)">${f}px</span></div>
     <div class="mv">Compartilhar com alguém</div><div class="help"><p>Quem receber o link começa pela capa, com o devocional zerado. <b>Suas anotações e os dias concluídos não são enviados</b>: cada pessoa tem os seus.</p><button class="done" data-app style="margin-top:4px">Compartilhe este aplicativo</button><p class="st" id="cpst" role="status"></p></div>
     <div class="mv">Tela de início</div><button class="shr" data-inst style="margin:4px 0 14px">${PHI}<span>Aprenda a colocar o aplicativo na tela de início</span></button><div class="help">
-    <div class="mv">Suas anotações</div><p>${col?'Ficam guardadas na sua conta e aparecem no celular e no computador. São só suas: ninguém mais vê.':'Ficam guardadas só neste aparelho. São só suas: ninguém mais vê.'}</p></div>`;
+    <div class="mv">Suas anotações</div><p>${col?'Ficam guardadas na sua conta e aparecem no celular e no computador. São só suas: ninguém mais vê.':'Ficam guardadas só neste aparelho. São só suas: ninguém mais vê.'}</p></div>${VERSAO?`<div class="mv">Atualização</div><div class="help"><p>Você está na versão ${VERSAO}. O aplicativo se atualiza sozinho quando há novidade.</p><button class="shr" id="upd" style="margin:0 0 14px">Atualizar agora</button></div>`:''}`;
   }
 }
 $('#sheet').addEventListener('click',e=>{
@@ -491,11 +504,11 @@ $('#sheet').addEventListener('click',e=>{
   const f=e.target.closest('[data-fs]');if(f){let v=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||17)+ +f.dataset.fs;v=Math.max(15,Math.min(23,v));document.documentElement.style.setProperty('--fs',v+'px');ls.set('fnp-fs',v);showTab('cfg')}
 });
 document.addEventListener('click',e=>{
+  if(e.target.closest('#upd'))return novidade(true);
   if(e.target.closest('[data-app]'))return shareApp();
   if(e.target.closest('[data-inst]'))return openSheet('ini');
   if(e.target.closest('#instNow')&&instEvt){const ev=instEvt;instEvt=null;ev.prompt();ev.userChoice.then(c=>{if(c.outcome==='accepted')closeSheet()},()=>{})}
 });
-if(isApp())document.documentElement.classList.add('inapp');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.target.tagName==='TEXTAREA'||!D)return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
 $('#bSum').onclick=()=>openSheet('sum');$('#bIntro').onclick=()=>{capa=true;render();window.scrollTo(0,0)};$('#bCfg').onclick=()=>openSheet('cfg');
 $('#bPrev').onclick=()=>{if(introW!=null){const f=D.days.findIndex(d=>d.w===introW);return go(f-1)}go(cur-1)};$('#bNext').onclick=()=>{if(introW!=null)return go(cur);go(cur+1)};$('#bHoje').onclick=()=>go(IDX[today().k]);
