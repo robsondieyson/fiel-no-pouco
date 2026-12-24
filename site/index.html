@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-title" content="Devocional">
+<meta name="apple-mobile-web-app-title" content="Fiel no Pouco">
 <meta name="theme-color" content="#0A0C13">
 <title>Fiel no Pouco</title>
 <link rel="manifest" href="manifest.json">
@@ -12,8 +12,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Fiel no Pouco: devocional de 365 dias para líderes e empreendedores. Desenvolvido por Robson Dieyson.">
-
+<meta name="description" content="Devocional de 365 dias para líderes e empreendedores. Desenvolvido por Robson Dieyson.">
+<meta property="og:title" content="Fiel no Pouco · Devocional 2027">
+<meta property="og:description" content="365 dias empreendendo com Deus. Sabedoria bíblica para líderes e empreendedores.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,14 +30,14 @@
 --line:light-dark(#E7E3D2,#2A2D33);--box:light-dark(#F5F5EC,#1B1D22);--cream:light-dark(#FDF7E7,#1E1C16);--fs:17px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(66px + env(safe-area-inset-top))}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.62 Lora,Georgia,serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .sans{font-family:Inter,system-ui,sans-serif}
-.top{background:var(--green);color:#F7F3EA;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top{position:sticky;top:0;z-index:4;box-shadow:0 1px 0 rgba(201,162,74,.35);background:var(--green);color:#F7F3EA;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{font:600 13px/1 Inter,sans-serif;letter-spacing:.04em;color:#E8D8AE;display:flex;align-items:center;gap:8px}
-.brand{background:none;border:0;min-height:44px;padding:0}.brand img{height:36px;width:auto}
+.brand{background:none;border:0;min-height:44px;padding:0}.brand img{height:42px;width:auto}.brand span{line-height:1.3;background:linear-gradient(180deg,#F3CC66,#DDA437 60%,#C48A2A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tb{display:flex;gap:4px}
 .ib{background:none;border:0;color:#F7F3EA;min-width:44px;height:44px;border-radius:10px;font:500 14px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
 .ib:active{background:rgba(255,255,255,.08)}
@@ -85,6 +86,9 @@ textarea::placeholder{color:var(--soft);font-style:italic}
 :root[data-theme=dark] .done,.done.is{background:var(--gold);color:#0A0C13}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .done{background:var(--gold);color:#0A0C13}}
 .done svg{width:20px;height:20px}
+.shr{margin:10px 0 0;width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--gold);background:transparent;color:var(--ink);font:600 15px/1.3 Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px}
+.shr:disabled{opacity:.6}
+.shr svg{width:20px;height:20px;flex:none;color:var(--gold2)}
 .prog{font:13.5px/1.5 Inter,sans-serif;color:var(--soft);text-align:center;margin:14px 0 0}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px auto 0;max-width:280px}
 .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .6s}
@@ -125,7 +129,7 @@ nav.bot button:disabled{opacity:.3}
 .help{font:14px/1.55 Inter,sans-serif;color:var(--ink)}
 .help ol{padding-left:20px;margin:6px 0 14px}
 .sig{display:flex;flex-direction:column;align-items:center;gap:8px;margin:40px 0 6px;font:12.5px/1.4 Inter,sans-serif;color:var(--soft);text-align:center}
-.sig img{width:min(240px,70%);height:auto}
+.sig img{width:min(300px,84%);height:auto}
 .intro .logo{display:block;width:min(340px,92%);height:auto;margin:6px auto 4px}
 .intro .by{text-align:center;font:500 13px Inter,sans-serif;color:var(--soft);margin:0 0 18px}
 .intro .isig{text-align:right;font:italic 600 20px Lora,serif;color:var(--ink);margin:22px 0 6px}
@@ -173,7 +177,7 @@ body.oncapa{padding-bottom:0}body.oncapa nav.bot,body.oncapa .top{display:none}
 </head>
 <body>
 <header class="top">
-  <button class="brand" id="bIntro" aria-label="Capa do devocional"><img src="marca.png" alt="">FIEL NO POUCO</button>
+  <button class="brand" id="bIntro" aria-label="Capa do devocional"><img src="selo-rd.png" alt=""><span>FIEL NO POUCO</span></button>
   <div class="tb">
     <button class="ib" id="bSum" aria-label="Sumário e anotações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sumário</button>
     <button class="ib" id="bCfg" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19 9 5l5 14M6 14h6M16 19l2.5-7 2.5 7M17 17h3"/></svg></button>
@@ -203,11 +207,90 @@ const rings='<svg class="rings" viewBox="0 0 300 300" aria-hidden="true">'+[4,22
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 const IGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
-const IG=`<div class="ig">${['drrobsondieyson','robsondieyson'].map(u=>`<a href="https://www.instagram.com/${u}/" target="_blank" rel="noopener">${IGI}@${u}</a>`).join('')}</div>`;
-const SIGN=`<div class="sig"><img src="logo.png" alt="Dr. Robson Dieyson · Saúde, Propósito, Vida Plena"><span>Devocional desenvolvido por <b><i>Robson Dieyson</i></b></span><span class="sm">Siga no Instagram</span>${IG}</div>`;
-const SHARE_URL=/^https?:$/.test(location.protocol)&&!/claude\.ai$/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/JksAm3JX23CqQXxuLTbbLL';
+const IG=`<div class="ig">${['drrobsondieyson','robson.dieyson'].map(u=>`<a href="https://www.instagram.com/${u}/" target="_blank" rel="noopener">${IGI}@${u}</a>`).join('')}</div>`;
+const FONTE='Citações marcadas com NVI: Nova Versão Internacional, © 1993, 2000, 2011 Biblica, Inc.';
+const SIGN=`<div class="sig"><img src="logo-rd.png" alt="Raiz &amp; Destino · Fé, Palavra, Missão"><span>Devocional desenvolvido por <b><i>Robson Dieyson</i></b></span><span class="sm">Siga no Instagram</span>${IG}</div>`;
+const SHARE_URL=location.origin+location.pathname;
+const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const SHI=ico('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/>');
+/* ---------- PDF da página do dia: uma página só, sem as anotações da pessoa */
+let dl=null,pdfFile=null,pdfLibs=null;
+const b64=buf=>{const u=new Uint8Array(buf);let o='';for(let i=0;i<u.length;i+=8192)o+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(o)};
+function loadPdf(){
+  if(!pdfLibs){
+    const js=new Promise((ok,no)=>{const x=document.createElement('script');x.src='jspdf.umd.min.js';x.onload=ok;x.onerror=no;document.head.append(x)});
+    const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.arrayBuffer()});
+    pdfLibs=Promise.all([js,...['lora.ttf','lora-b.ttf','lora-i.ttf','inter-b.ttf','logo-rd.png','selo-rd.png'].map(get)]);
+    pdfLibs.catch(()=>{pdfLibs=null});
+  }
+  return pdfLibs;
+}
+async function buildPdf(d){
+  const [,f1,f2,f3,f4,logo,selo]=await loadPdf(),w=W[d.w],fonts=[f1,f2,f3,f4].map(b64),lg=new Uint8Array(logo),sl=new Uint8Array(selo);
+  const PW=148,M=14,CW=PW-2*M,OL=[81,92,43],GD=[176,132,40],INK=[31,35,22];
+  /* desenha duas vezes: a primeira mede a altura, a segunda cria a página no tamanho certo */
+  const draw=H=>{
+    const doc=new jspdf.jsPDF({unit:'mm',format:[PW,H],orientation:H>=PW?'p':'l',compress:true});
+    ['lora','lorab','lorai','inter'].forEach((n,i)=>{doc.addFileToVFS(n+'.ttf',fonts[i]);doc.addFont(n+'.ttf',n,'normal')});
+    const q=t=>String(t??'').trim().replace(/"([^"]*?)"/g,'“$1”');
+    /* texto com **negrito** e quebra de linha; devolve o y seguinte */
+    const put=(t,x,y,width,{font='lora',size=11,lh=1.5,color=INK,dry=false}={})=>{
+      const step=size*.3528*lh,sp=(doc.setFont(font),doc.setFontSize(size),doc.getTextWidth(' '));let bold=false,cx=x;
+      if(!dry)doc.setTextColor(...color);
+      y+=size*.3528;
+      for(const word of q(t).split(/\s+/)){
+        const parts=word.split('**').map((p,i)=>{if(i)bold=!bold;return [p,bold?'lorab':font]}).filter(p=>p[0]);
+        const ww=parts.reduce((a,[p,f])=>(doc.setFont(f),a+doc.getTextWidth(p)),0);
+        if(cx>x&&cx+ww>x+width){cx=x;y+=step}
+        for(const [p,f] of parts){doc.setFont(f);if(!dry)doc.text(p,cx,y);cx+=doc.getTextWidth(p)}
+        cx+=sp;
+      }
+      return y+step-size*.3528;
+    };
+    const head=(t,y,x=M,line=true)=>{doc.setFont('inter');doc.setFontSize(7.5);doc.setTextColor(...OL);const T=t.toUpperCase();doc.text(T,x,y+2.6,{charSpace:.35});
+      if(line){const e=x+doc.getTextWidth(T)+T.length*.35+3;doc.setDrawColor(222,217,196);doc.setLineWidth(.2);doc.line(e,y+1.7,PW-M,y+1.7)}return y+6.5};
+    const box=(t,txt,y,fill)=>{const h=put(txt,M+5,y+10.5,CW-10,{dry:true})-y+3;doc.setDrawColor(201,162,74);doc.setLineWidth(.35);
+      if(fill)doc.setFillColor(253,247,231);doc.roundedRect(M,y,CW,h,2.5,2.5,fill?'FD':'S');head(t,y+4.5,M+5,false);put(txt,M+5,y+10.5,CW-10);return y+h+5};
+    /* cabeçalho */
+    const top=dry=>{let y=33;y=put(d.titulo,M,y,CW,{font:'lora',size:21,lh:1.2,color:[247,243,234],dry})+2;
+      if(w)y=put((w.n?`Semana ${w.n} · `:'')+w.tema,M,y,CW,{size:10,color:[217,207,184],dry})+2.5;return put(d.ref+(d.leia?` · Leia também: ${d.leia}`:''),M,y,CW,{font:'lorab',size:10,color:[221,170,64],dry})};
+    const hh=top(true)+4;
+    doc.setFillColor(10,12,19);doc.rect(0,0,PW,hh,'F');
+    doc.addImage(sl,'PNG',M,6,14.5,15,'selo','FAST');
+    doc.setFont('inter');doc.setFontSize(9.5);doc.setTextColor(221,170,64);doc.text('FIEL NO POUCO',M+18,14.8,{charSpace:.3});
+    doc.setFontSize(8);doc.text(d.data.replace(' de 2027','').toUpperCase(),M,29.5,{charSpace:.25});
+    top(false);
+    let y=hh+8;
+    y=put(d.contexto,M,head('Contexto',y),CW)+4;
+    y=head('Reflexão',y);d.reflexao.forEach(p=>{y=put(p,M,y,CW)+2.2});y+=2;
+    y=put(d.pratica,M,head('Na prática',y),CW)+5;
+    y=box('Exame pessoal',d.exame,y,true);y=box('Desafio do dia',d.desafio,y,false)+1;
+    y=put(d.oracao,M,head(d.oracaoLbl.replace(/[.:]\s*$/,''),y),CW,{font:'lorai'})+3;
+    y=put(FONTE,M,y,CW,{size:8,color:[104,108,92]})+6;
+    const lw=62,lh=lw*310/900,fy=Math.max(y,H-lh-13);
+    doc.addImage(lg,'PNG',(PW-lw)/2,fy,lw,lh,'logo','FAST');
+    doc.setFont('lora');doc.setFontSize(8.5);doc.setTextColor(104,108,92);doc.text('Devocional desenvolvido por Robson Dieyson',PW/2,fy+lh+5,{align:'center'});
+    return [doc,y+lh+13];
+  };
+  const h=Math.max(210,Math.ceil(draw(210)[1]));
+  const [doc]=draw(h),nm=`Fiel no Pouco - ${d.data.replace(/^.*?, /,'').replace(' de 2027','')}.pdf`.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace('1º','1');
+  doc.setProperties({title:`Fiel no Pouco · ${d.titulo}`,author:'Robson Dieyson'});
+  return {name:nm,blob:doc.output('blob')};
+}
+async function sendPdf(d){
+  const b=$('#shr'),m=t=>{const o=$('#shrst');if(o)o.textContent=t};if(!b||b.disabled)return;
+  const l=b.querySelector('span'),old=l.textContent;b.disabled=true;l.textContent='Preparando o PDF…';m('');
+  try{
+    if(!pdfFile||pdfFile.k!==d.k)pdfFile=Object.assign(await buildPdf(d),{k:d.k});
+    const {blob,name}=pdfFile,file=new File([blob],name,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});
+    else if(dl){await dl.save({filename:name,data:blob});m('PDF pronto. Se ele foi salvo no aparelho, abra o arquivo e toque em Compartilhar.')}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);m('PDF salvo. Agora é só abrir o arquivo e compartilhar.')}
+  }catch(e){if(!e||e.name!=='AbortError')m(e&&e.name==='NotAllowedError'?'PDF pronto. Toque no botão mais uma vez para enviar.':'O PDF não foi enviado. Toque no botão para tentar de novo.')}
+  b.disabled=false;l.textContent=old;
+}
 const BK={'Gênesis':'GEN','Êxodo':'EXO','Levítico':'LEV','Números':'NUM','Deuteronômio':'DEU','Josué':'JOS','Juízes':'JDG','Rute':'RUT','1 Samuel':'1SA','2 Samuel':'2SA','1 Reis':'1KI','2 Reis':'2KI','1 Crônicas':'1CH','2 Crônicas':'2CH','Esdras':'EZR','Neemias':'NEH','Ester':'EST','Jó':'JOB','Salmo':'PSA','Salmos':'PSA','Provérbios':'PRO','Eclesiastes':'ECC','Cantares':'SNG','Isaías':'ISA','Jeremias':'JER','Lamentações':'LAM','Ezequiel':'EZK','Daniel':'DAN','Oseias':'HOS','Joel':'JOL','Amós':'AMO','Obadias':'OBA','Jonas':'JON','Miqueias':'MIC','Naum':'NAM','Habacuque':'HAB','Sofonias':'ZEP','Ageu':'HAG','Zacarias':'ZEC','Malaquias':'MAL','Mateus':'MAT','Marcos':'MRK','Lucas':'LUK','João':'JHN','Atos':'ACT','Romanos':'ROM','1 Coríntios':'1CO','2 Coríntios':'2CO','Gálatas':'GAL','Efésios':'EPH','Filipenses':'PHP','Colossenses':'COL','1 Tessalonicenses':'1TH','2 Tessalonicenses':'2TH','1 Timóteo':'1TI','2 Timóteo':'2TI','Tito':'TIT','Filemom':'PHM','Hebreus':'HEB','Tiago':'JAS','1 Pedro':'1PE','2 Pedro':'2PE','1 João':'1JN','2 João':'2JN','3 João':'3JN','Judas':'JUD','Apocalipse':'REV'};
-function bib(ref){const m=String(ref).match(/^\s*((?:\d )?[A-Za-zÀ-ú]+)\s+(\d+)/);if(!m||!BK[m[1]])return '';const one=['PHM','JUD','2JN','3JN','OBA'].includes(BK[m[1]]);const ch=one?1:m[2];return `https://www.bible.com/pt/bible/129/${BK[m[1]]}.${ch}.NVI`}
+function bib(ref,vs='129',sg='NVI'){const m=String(ref).match(/^\s*((?:\d )?[A-Za-zÀ-ú]+)\s+(\d+)/);if(!m||!BK[m[1]])return '';const one=['PHM','JUD','2JN','3JN','OBA'].includes(BK[m[1]]);const ch=one?1:m[2];return `https://www.bible.com/pt/bible/${vs}/${BK[m[1]]}.${ch}.${sg}`}
 const EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 const BOOKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg>';
 const INTRO=`<div class="intro">
@@ -237,7 +320,7 @@ const INTRO=`<div class="intro">
 <div class="mv">Como usar</div>
 <ul>
 <li>Reserve de 5 a 10 minutos logo cedo, antes de abrir o celular para o trabalho.</li>
-<li>Leia o texto principal na sua Bíblia e depois a reflexão do dia.</li>
+<li>Leia o texto principal na sua Bíblia e depois a reflexão do dia. As citações marcadas com NVI são da Nova Versão Internacional.</li>
 <li>Responda ao exame pessoal nas anotações e toque em “Concluí o devocional de hoje”.</li>
 <li>Se faltar um dia, não desanime: siga em frente a partir de hoje.</li>
 </ul>
@@ -303,17 +386,19 @@ function render(){
     <p class="lbl">Na prática</p><p>${fmt(d.pratica)}</p>
     <div class="box"><p class="lbl">Exame pessoal</p><p>${fmt(d.exame)}</p></div>
     <div class="box out"><p class="lbl">Desafio do dia</p><p>${fmt(d.desafio)}</p></div>
-    <p class="lbl">${esc(d.oracaoLbl.replace(/[.:]\s*$/,''))}</p><p class="ora">${fmt(d.oracao)}</p>
+    <p class="lbl">${esc(d.oracaoLbl.replace(/[.:]\s*$/,''))}</p><p class="ora">${fmt(d.oracao)}</p><p class="priv">${FONTE} O site da Bíblia mostra a revisão de 2023, que pode ter pequenas diferenças de redação.</p>
     <div class="notes"><div class="nh"><p class="lbl">Anotações</p><button class="mic" id="mic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Falar</span></button></div>
       <textarea id="nota" aria-label="Anotações do dia" placeholder="O que Deus falou com você hoje? Uma decisão, um nome para orar, uma gratidão…"></textarea>
       <div class="st sans" id="st"></div><p class="priv">Suas anotações são pessoais: só você vê. Ao compartilhar o devocional, elas não são enviadas.</p></div>
     <button class="done${s.feito?' is':''}" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>${s.feito?'Devocional concluído':'Concluí o devocional de hoje'}</button>
+    <button class="shr" id="shr">${SHI}<span>Gostaria de compartilhar o devocional de hoje com outra pessoa?</span></button><p class="st" id="shrst" role="status" style="text-align:center"></p>
     <p class="prog">${nDone} de 365 dias concluídos${streak()>1?` · ${streak()} dias seguidos`:''}</p><div class="bar"><i style="width:${(nDone/365*100).toFixed(1)}%"></i></div>
     ${SIGN}
   </main>`;
   const ta=$('#nota');ta.value=s.nota||'';
   ta.addEventListener('input',()=>{setNote(d.k,ta.value)});
   $('#done').addEventListener('click',()=>{save(d.k,{feito:!(state[d.k]||{}).feito});render()});
+  $('#shr').onclick=()=>sendPdf(d);setTimeout(()=>loadPdf().catch(()=>{}),1500);
   wireMic(ta);
   const sn=$('#startnote');if(sn)sn.onclick=()=>{const o=$('#opwk');o.open=true;o.scrollIntoView({behavior:'smooth',block:'start'})};
   $('#bPrev').disabled=cur===0;$('#bNext').disabled=cur===D.days.length-1;
@@ -393,12 +478,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&!capa&
 fetch('devocional.json').then(r=>r.json()).then(j=>{
   D=j;j.weeks.forEach(w=>W[w.n]=w);j.days.forEach((d,i)=>IDX[d.k]=i);
   const hadHash=/^#[ds]\d/.test(location.hash);cur=fromHash();if(hadHash){introW=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-  if(!ls.get('fnp-seen')){capa=true;cur=IDX[today().k]}render();
+  if(!ls.get('fnp-seen')&&!hadHash){capa=true;cur=IDX[today().k]}render();
 }).catch(()=>{$('#app').innerHTML='<div class="load">Não foi possível abrir o devocional agora. Verifique a conexão e abra de novo.</div>'});
 
 (async()=>{
   try{
     if(!window.claude||!claude.use)return;
+    claude.use('downloads').then(x=>{dl=x},()=>{});
     const [dbx,u,dc]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('dictation').catch(()=>null)]);
     if(dc){dict=dc;dict.onFinal&&dict.onFinal(onFinal);if(D)wireMic($('#nota'))}
     if(!dbx||!u)return;

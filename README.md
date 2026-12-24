@@ -9,7 +9,7 @@ Desenvolvido por **Robson Dieyson**.
 
 | Pasta | Conteúdo |
 |---|---|
-| `site/` | **Versão aplicativo (PWA)** para publicar na Netlify: abre direto como app na tela inicial, com ícone dourado, sem passar pelo Claude. |
+| `site/` | **Versão aplicativo (PWA)** publicada na Vercel: abre direto como app na tela inicial, com ícone dourado, sem passar pelo Claude. |
 | `app/` | O app do devocional (página publicada no Claude). `index.html` + `devocional.json` com os 365 dias na ordem nova (semanas de domingo a sábado, abertura do ano em 1º e 2 de janeiro, Ebenézer em 31/12). |
 | `icones/` | Ícones para a tela inicial do iPhone (atalho). |
 | `livro/semanas/` | Texto-fonte do livro, semana a semana (ordem original de sexta a quinta). |
@@ -19,7 +19,7 @@ Desenvolvido por **Robson Dieyson**.
 ## Links
 
 - App publicado: https://claude.ai/artifact/JksAm3JX23CqQXxuLTbbLL
-- Instagram: [@drrobsondieyson](https://www.instagram.com/drrobsondieyson/) · [@robsondieyson](https://www.instagram.com/robsondieyson/)
+- Instagram: [@drrobsondieyson](https://www.instagram.com/drrobsondieyson/) · [@robson.dieyson](https://www.instagram.com/robson.dieyson/)
 
 ## Observações
 
