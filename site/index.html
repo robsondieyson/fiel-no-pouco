@@ -89,6 +89,16 @@ textarea::placeholder{color:var(--soft);font-style:italic}
 .shr{margin:10px 0 0;width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--gold);background:transparent;color:var(--ink);font:600 15px/1.3 Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px}
 .shr:disabled{opacity:.6}
 .shr svg{width:20px;height:20px;flex:none;color:var(--gold2)}
+.inst{flex:0 1 auto;margin-left:auto;border:1.5px solid var(--gold);background:transparent;color:var(--ink);border-radius:99px;min-height:40px;padding:6px 13px;font:600 13px/1.2 Inter,sans-serif;display:inline-flex;align-items:center;gap:7px;text-align:left}
+.inst svg{width:17px;height:17px;flex:none;color:var(--gold2)}
+.clink{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:#E2BE6A;font:600 14.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.clink svg{width:18px;height:18px;flex:none}
+@media(max-width:360px){.sh h2{font-size:20px}.sh{padding-inline:12px}.inst{padding:6px 10px;font-size:12.5px}.inst svg{display:none}}
+.inapp .inst,.inapp .clink{display:none}
+.passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.passo h3{font:500 21px/1.2 Lora,serif;margin:0 0 8px}.passo ol{margin:0;padding-left:22px}.passo li{margin-bottom:8px;font:15.5px/1.5 Inter,sans-serif}
+.passo li svg{width:19px;height:19px;vertical-align:-4px;color:var(--gold2)}.passo p{font:14px/1.5 Inter,sans-serif;color:var(--soft);margin:8px 0 0}
+.passo a{color:var(--gold2);font-weight:600;overflow-wrap:anywhere}
 .prog{font:13.5px/1.5 Inter,sans-serif;color:var(--soft);text-align:center;margin:14px 0 0}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px auto 0;max-width:280px}
 .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .6s}
@@ -103,7 +113,7 @@ nav.bot button:disabled{opacity:.3}
 .sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
 .sh,.tabs{flex:none}
 .sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:min(86vh,calc(100vh - 120px));max-height:min(86dvh,calc(100dvh - 120px));background:var(--bg);border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
-.sh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 8px}
 .sh h2{font:500 24px/1.1 Lora,serif;margin:0}
 .tabs{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
 .tabs button{border:1px solid var(--line);background:transparent;border-radius:99px;min-height:40px;padding:0 14px;font:500 14px Inter,sans-serif}
@@ -161,7 +171,7 @@ nav.bot button:disabled{opacity:.3}
 body.oncapa{padding-bottom:0}body.oncapa nav.bot,body.oncapa .top{display:none}
 .capa{min-height:100vh;min-height:100dvh;background:#0A0C13;color:#F5EFE0;text-align:center;padding:env(safe-area-inset-top) 0 calc(14px + env(safe-area-inset-bottom))}
 .ct{max-width:520px;margin:0 auto}
-.cimg{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 214px);max-height:calc(100dvh - 214px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 auto;-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent)}
+.cimg{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 238px);max-height:calc(100dvh - 238px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 auto;-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent)}
 .cbot{display:flex;flex-direction:column;align-items:stretch;padding:0 20px;margin-top:14px}
 .cdesv{margin:2px 0 0;font:500 10px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#FFFFFF}
 .cdesv span{display:block;margin-top:5px;font:500 clamp(17px,5vw,21px) Lora,serif;letter-spacing:.24em;padding-left:.24em;background:linear-gradient(180deg,#F4F5F7 0%,#B9BEC6 45%,#E6E8EC 60%,#9DA3AC 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -192,7 +202,7 @@ body.oncapa{padding-bottom:0}body.oncapa nav.bot,body.oncapa .top{display:none}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="bd" data-close></div>
   <div class="pn">
-    <div class="sh"><h2 id="shT">Sumário</h2><button class="ib" style="color:var(--ink)" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sh"><h2 id="shT">Sumário</h2><button class="inst" data-inst><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 8v6M9 11h6"/></svg>Colocar na tela de início</button><button class="ib" style="color:var(--ink)" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="tabs" role="tablist"><button role="tab" data-tab="int" aria-selected="false">Introdução</button><button role="tab" data-tab="sum" aria-selected="true">Semanas</button><button role="tab" data-tab="nts" aria-selected="false">Anotações</button><button role="tab" data-tab="cfg" aria-selected="false">Ajustes</button></div>
     <div class="sb" id="sbody"></div>
   </div>
@@ -210,8 +220,9 @@ const IGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const IG=`<div class="ig">${['drrobsondieyson','robson.dieyson'].map(u=>`<a href="https://www.instagram.com/${u}/" target="_blank" rel="noopener">${IGI}@${u}</a>`).join('')}</div>`;
 const FONTE='Citações marcadas com NVI: Nova Versão Internacional, © 1993, 2000, 2011 Biblica, Inc.';
 const SIGN=`<div class="sig"><img src="logo-rd.png" alt="Raiz &amp; Destino · Fé, Palavra, Missão"><span>Devocional desenvolvido por <b><i>Robson Dieyson</i></b></span><span class="sm">Siga no Instagram</span>${IG}</div>`;
-const SHARE_URL=location.origin+location.pathname;
+const SHARE_URL='https://fiel-no-pouco.vercel.app/';
 const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const PHI=ico('<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/>');
 const SHI=ico('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/>');
 /* ---------- PDF da página do dia: uma página só, sem as anotações da pessoa */
 let dl=null,pdfFile=null,pdfLibs=null;
@@ -289,6 +300,25 @@ async function sendPdf(d){
   }catch(e){if(!e||e.name!=='AbortError')m(e&&e.name==='NotAllowedError'?'PDF pronto. Toque no botão mais uma vez para enviar.':'O PDF não foi enviado. Toque no botão para tentar de novo.')}
   b.disabled=false;l.textContent=old;
 }
+/* ---------- enviar o link do aplicativo */
+async function shareApp(){
+  const m=t=>{document.querySelectorAll('#shrst,#cpst').forEach(o=>o.textContent=t)};
+  const data={title:'Fiel no Pouco · Devocional 2027',text:'Quero compartilhar com você o devocional Fiel no Pouco: 365 dias empreendendo com Deus.',url:SHARE_URL};
+  if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(data.text+' '+data.url);m('Link copiado. Agora é só colar na conversa.')}catch(e){m('Copie este link: '+data.url)}
+}
+/* ---------- colocar na tela de início */
+let instEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
+const isApp=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const UP=ico('<path d="M12 15V3M8 6.500 12 2.500l4 4M7 10H5v11h14V10h-2"/>'),MAIS=ico('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/>'),PTS=ico('<circle cx="12" cy="5" r="1.300" fill="currentColor"/><circle cx="12" cy="12" r="1.300" fill="currentColor"/><circle cx="12" cy="19" r="1.300" fill="currentColor"/>');
+function installHtml(){
+  const L=`<a href="${SHARE_URL}" target="_blank" rel="noopener">${SHARE_URL.replace(/^https:..|\/$/g,'')}</a>`;
+  const ios=`<div class="passo"><h3>iPhone e iPad</h3><ol><li>Abra este endereço no <b>Safari</b>: ${L}</li><li>Toque em <b>Compartilhar</b> ${UP}, o quadrado com a seta para cima. Se ele não aparecer, toque antes nos três pontinhos (…).</li><li>Role a lista e toque em <b>Adicionar à Tela de Início</b> ${MAIS}</li><li>Toque em <b>Adicionar</b>. O selo RD aparece junto dos seus aplicativos.</li></ol><p>Se o link abriu dentro do WhatsApp ou do Instagram, abra-o primeiro no Safari.</p></div>`;
+  const and=`<div class="passo"><h3>Android</h3>${instEvt?'<button class="done" id="instNow" style="margin:0 0 12px">Instalar agora</button>':''}<ol><li>Abra este endereço no <b>Chrome</b>: ${L}</li><li>Toque nos <b>três pontinhos</b> ${PTS}, no canto de cima.</li><li>Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li><li>Confirme em <b>Instalar</b> ou <b>Adicionar</b>.</li></ol></div>`;
+  const a=/android/i.test(navigator.userAgent);
+  return `<p class="help">Não precisa da App Store nem da Play Store. É de graça e leva menos de um minuto.</p>${a?and+ios:ios+and}`;
+}
 const BK={'Gênesis':'GEN','Êxodo':'EXO','Levítico':'LEV','Números':'NUM','Deuteronômio':'DEU','Josué':'JOS','Juízes':'JDG','Rute':'RUT','1 Samuel':'1SA','2 Samuel':'2SA','1 Reis':'1KI','2 Reis':'2KI','1 Crônicas':'1CH','2 Crônicas':'2CH','Esdras':'EZR','Neemias':'NEH','Ester':'EST','Jó':'JOB','Salmo':'PSA','Salmos':'PSA','Provérbios':'PRO','Eclesiastes':'ECC','Cantares':'SNG','Isaías':'ISA','Jeremias':'JER','Lamentações':'LAM','Ezequiel':'EZK','Daniel':'DAN','Oseias':'HOS','Joel':'JOL','Amós':'AMO','Obadias':'OBA','Jonas':'JON','Miqueias':'MIC','Naum':'NAM','Habacuque':'HAB','Sofonias':'ZEP','Ageu':'HAG','Zacarias':'ZEC','Malaquias':'MAL','Mateus':'MAT','Marcos':'MRK','Lucas':'LUK','João':'JHN','Atos':'ACT','Romanos':'ROM','1 Coríntios':'1CO','2 Coríntios':'2CO','Gálatas':'GAL','Efésios':'EPH','Filipenses':'PHP','Colossenses':'COL','1 Tessalonicenses':'1TH','2 Tessalonicenses':'2TH','1 Timóteo':'1TI','2 Timóteo':'2TI','Tito':'TIT','Filemom':'PHM','Hebreus':'HEB','Tiago':'JAS','1 Pedro':'1PE','2 Pedro':'2PE','1 João':'1JN','2 João':'2JN','3 João':'3JN','Judas':'JUD','Apocalipse':'REV'};
 function bib(ref,vs='129',sg='NVI'){const m=String(ref).match(/^\s*((?:\d )?[A-Za-zÀ-ú]+)\s+(\d+)/);if(!m||!BK[m[1]])return '';const one=['PHM','JUD','2JN','3JN','OBA'].includes(BK[m[1]]);const ch=one?1:m[2];return `https://www.bible.com/pt/bible/${vs}/${BK[m[1]]}.${ch}.${sg}`}
 const EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
@@ -356,8 +386,8 @@ function renderCapa(){
    <img class="cimg" src="capa.jpg" alt="Devocional Fiel no Pouco: 365 dias empreendendo com Deus. Quem é fiel no pouco também é fiel no muito, Lucas 16.10. Robson Dieyson">
    <p class="cdesv">Desenvolvido por <span>Robson Dieyson</span></p>
    <div class="cbot"><button class="cbtn" id="cHoje">Começar o devocional de hoje</button>
-   <div class="crow"><button class="cbtn o" id="cIntro">Ler a introdução</button><button class="cbtn o" id="cSum">Ver o sumário</button></div></div></div></section>`;
-  $('#cHoje').onclick=()=>go(IDX[t.k]);$('#cIntro').onclick=()=>openSheet('int');$('#cSum').onclick=()=>openSheet('sum');
+   <div class="crow"><button class="cbtn o" id="cIntro">Ler a introdução</button><button class="cbtn o" id="cSum">Ver o sumário</button></div><button class="clink" id="cInst">${PHI}Coloque o aplicativo na tela de início</button></div></div></section>`;
+  $('#cHoje').onclick=()=>go(IDX[t.k]);$('#cIntro').onclick=()=>openSheet('int');$('#cSum').onclick=()=>openSheet('sum');$('#cInst').onclick=()=>openSheet('ini');
   document.body.classList.add('oncapa');document.title='Fiel no Pouco · Devocional';
 }
 function render(){
@@ -391,7 +421,8 @@ function render(){
       <textarea id="nota" aria-label="Anotações do dia" placeholder="O que Deus falou com você hoje? Uma decisão, um nome para orar, uma gratidão…"></textarea>
       <div class="st sans" id="st"></div><p class="priv">Suas anotações são pessoais: só você vê. Ao compartilhar o devocional, elas não são enviadas.</p></div>
     <button class="done${s.feito?' is':''}" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>${s.feito?'Devocional concluído':'Concluí o devocional de hoje'}</button>
-    <button class="shr" id="shr">${SHI}<span>Gostaria de compartilhar o devocional de hoje com outra pessoa?</span></button><p class="st" id="shrst" role="status" style="text-align:center"></p>
+    <button class="shr" id="shr">${SHI}<span>Compartilhe o devocional de hoje (PDF)</span></button>
+    <button class="shr" data-app>${PHI}<span>Compartilhe este aplicativo com outra pessoa</span></button><p class="st" id="shrst" role="status" style="text-align:center"></p>
     <p class="prog">${nDone} de 365 dias concluídos${streak()>1?` · ${streak()} dias seguidos`:''}</p><div class="bar"><i style="width:${(nDone/365*100).toFixed(1)}%"></i></div>
     ${SIGN}
   </main>`;
@@ -438,7 +469,7 @@ function openSheet(tab){$('#sheet').classList.add('show');showTab(tab)}
 function closeSheet(){$('#sheet').classList.remove('show')}
 function showTab(tab){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
-  const sb=$('#sbody'),ti=IDX[today().k];
+  const sb=$('#sbody'),ti=IDX[today().k];$('#shT').textContent=tab==='ini'?'Tela de início':'Sumário';$('.inst').style.display=tab==='ini'?'none':'';
   if(tab==='sum'){let h='',mv='';
     D.weeks.forEach(w=>{if(w.mov!==mv){mv=w.mov;h+=`<div class="mv">${esc(w.mov)} · ${esc(w.movSub)}</div>`}
       const ds=D.days.map((d,i)=>[d,i]).filter(([d])=>d.w===w.n);
@@ -446,6 +477,7 @@ function showTab(tab){
       h+=`<div class="wr"><span class="n">${w.n||'✦'}</span><div><div class="t">${esc(w.tema)}</div><div class="sans" style="font-size:12.5px;color:var(--soft)">${esc(w.periodo)}</div></div><div class="dots"><button class="dot wi0" data-w="${w.n}">${w.n?'Introdução da semana':'Abertura do ano'}</button>${ds.map(([d,i])=>{const s=state[d.k]||{};return `<button class="dot${s.feito?' f':''}${s.nota?' nt':''}${i===cur?' cur':''}" data-i="${i}" aria-label="${esc(d.data)}${s.feito?', concluído':''}">${+d.k.slice(8)}</button>`}).join('')}</div></div>`});
     sb.innerHTML=h+'<p class="empty">Toque em “Introdução da semana” para ler a abertura de cada semana. Dourado: dia concluído. Ponto no canto: dia com anotação.</p>';
     const c=sb.querySelector('.dot.cur');sb.scrollTop=c?Math.max(0,c.offsetTop-sb.offsetTop-sb.clientHeight/2):0;
+  }else if(tab==='ini'){sb.innerHTML=installHtml();sb.scrollTop=0;
   }else if(tab==='int'){sb.innerHTML=INTRO;sb.scrollTop=0;ls.set('fnp-intro',1)
   }else if(tab==='nts'){
     const items=D.days.map((d,i)=>[d,i]).filter(([d])=>(state[d.k]||{}).nota&&(state[d.k].nota.trim()));
@@ -453,9 +485,8 @@ function showTab(tab){
   }else{
     const f=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||17;
     sb.innerHTML=`<div class="mv">Tamanho da letra</div><div class="fsz"><button data-fs="-1" aria-label="Diminuir letra">A−</button><button data-fs="1" aria-label="Aumentar letra">A+</button><span style="color:var(--soft)">${f}px</span></div>
-    <div class="mv">Compartilhar com alguém</div><div class="help"><p>Quem receber o link começa pela capa, com o devocional zerado. <b>Suas anotações e os dias concluídos não são enviados</b>: cada pessoa tem os seus.</p><button class="done" id="cpy" style="margin-top:4px">Copiar link do devocional</button><p class="st" id="cpst"></p></div>
-    <div class="mv">Deixar na tela inicial do iPhone</div><div class="help"><ol><li>Abra este link no Safari.</li><li>Toque em Compartilhar (o quadrado com a seta para cima).</li><li>Escolha "Adicionar à Tela de Início" e confirme.</li></ol>
-    <div class="mv">No Android</div><ol><li>Abra no Chrome, toque nos três pontinhos e escolha "Adicionar à tela inicial".</li></ol>
+    <div class="mv">Compartilhar com alguém</div><div class="help"><p>Quem receber o link começa pela capa, com o devocional zerado. <b>Suas anotações e os dias concluídos não são enviados</b>: cada pessoa tem os seus.</p><button class="done" data-app style="margin-top:4px">Compartilhe este aplicativo</button><p class="st" id="cpst" role="status"></p></div>
+    <div class="mv">Tela de início</div><button class="shr" data-inst style="margin:4px 0 14px">${PHI}<span>Aprenda a colocar o aplicativo na tela de início</span></button><div class="help">
     <div class="mv">Suas anotações</div><p>${col?'Ficam guardadas na sua conta e aparecem no celular e no computador. São só suas: ninguém mais vê.':'Ficam guardadas só neste aparelho. São só suas: ninguém mais vê.'}</p></div>`;
   }
 }
@@ -465,9 +496,14 @@ $('#sheet').addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t)return showTab(t.dataset.tab);
   const wk=e.target.closest('[data-w]');if(wk){closeSheet();return openWeek(+wk.dataset.w)}
   const g=e.target.closest('[data-i]');if(g){closeSheet();return go(+g.dataset.i)}
-  if(e.target.closest('#cpy')){const done=m=>{const x=$('#cpst');if(x)x.textContent=m};try{navigator.clipboard.writeText(SHARE_URL).then(()=>done('Link copiado. Suas anotações ficam só com você.'),()=>done('Copie este link: '+SHARE_URL))}catch(er){done('Copie este link: '+SHARE_URL)}return}
   const f=e.target.closest('[data-fs]');if(f){let v=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||17)+ +f.dataset.fs;v=Math.max(15,Math.min(23,v));document.documentElement.style.setProperty('--fs',v+'px');ls.set('fnp-fs',v);showTab('cfg')}
 });
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-app]'))return shareApp();
+  if(e.target.closest('[data-inst]'))return openSheet('ini');
+  if(e.target.closest('#instNow')&&instEvt){const ev=instEvt;instEvt=null;ev.prompt();ev.userChoice.then(c=>{if(c.outcome==='accepted')closeSheet()},()=>{})}
+});
+if(isApp())document.documentElement.classList.add('inapp');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.target.tagName==='TEXTAREA'||!D)return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
 $('#bSum').onclick=()=>openSheet('sum');$('#bIntro').onclick=()=>{capa=true;render();window.scrollTo(0,0)};$('#bCfg').onclick=()=>openSheet('cfg');
 $('#bPrev').onclick=()=>{if(introW!=null){const f=D.days.findIndex(d=>d.w===introW);return go(f-1)}go(cur-1)};$('#bNext').onclick=()=>{if(introW!=null)return go(cur);go(cur+1)};$('#bHoje').onclick=()=>go(IDX[today().k]);
